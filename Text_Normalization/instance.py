@@ -10,23 +10,17 @@ from langchain_community.document_loaders import TextLoader
 class TextCleaning:
 
     def __init__(self, data):
-        self.data = data
-
-    # 1. Lowercase
+            self.data = data
     def lowercase(self):
         self.data = self.data.lower().strip()
 
-    # 2. Remove extra spaces
     def remove_extra_spaces(self):
         self.data = re.sub(r'\s+', ' ', self.data).strip()
 
-    # 3. Remove special characters except full stops
     def remove_special_characters(self):
         self.data = re.sub(
             r'[^a-zA-Z0-9\s.]', '', self.data
-        ).strip()
-
-    # 4. Remove URLs
+                ).strip()
     def remove_urls(self):
         pattern = (r'https?://[^\s<>]+|www\.[^\s<>]+|'
                    r'\b(?:[\w-]+\.)+(?:com|net|org|in|edu|gov|io|co)\b'
@@ -36,11 +30,9 @@ class TextCleaning:
             pattern, '', self.data, flags=re.IGNORECASE
         ).strip()
 
-    # 5. Remove HTML tags
     def remove_html_tags(self):
         self.data = re.sub(r'<[^>]+>', ' ', self.data).strip()
 
-    # 6. Remove duplicate sentences
     def remove_duplicate_sentences(self):
         data_list = re.split(r'(?<=[.!?])\s+', self.data)
 
@@ -54,25 +46,19 @@ class TextCleaning:
 
         self.data = ' '.join(updated_list)
 
-    # 7. Convert emojis into words
     def convert_emojis(self):
         self.data = emoji.demojize(self.data)
-
-    # 8. Expand contractions
+    
     def expand_contractions(self):
         self.data = contractions.fix(self.data)
 
-    # 9. Correct spelling
     def correct_spelling(self):
         self.data = str(TextBlob(self.data).correct())
 
-    # 10. Remove punctuation
     def remove_punctuation(self):
         self.data = self.data.translate(
             str.maketrans('', '', string.punctuation)
-        )
-
-    # 11. Return final cleaned text
+            )
     def clean_text(self):
         return self.data
 
