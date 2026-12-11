@@ -1,6 +1,15 @@
-What is Stemming?
-It is an NLP technique that reduces the words to it's roots form by removing prefixes and suffixes.
+What is stemming?
+=================
+
+Stemming is an NLP technique that reduces a word to a stem by applying rules
+that remove prefixes or suffixes. A stem is not guaranteed to be a dictionary
+word.
+
 Examples:
-Reading->read
-studying->study
-studies->studi
+- reading -> read
+- studying -> studi (with some stemmers)
+- studies -> studi (with some stemmers)
+
+Stemming is useful for some search, indexing, and classical text-feature tasks.
+It can remove distinctions that matter, so modern embedding-based retrieval
+often keeps the original text instead.

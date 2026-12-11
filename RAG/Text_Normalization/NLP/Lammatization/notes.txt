@@ -1,9 +1,0 @@
-What is Lammatization? 
-It is an NLP Technique that reduces the words to it's root form, as per the dictonary.
-It uses part of speech(POS)
-
-Examples:
-Reading -> Read
-Studies -> study
-removing -> remove
-reduces -> reduce 

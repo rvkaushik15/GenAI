@@ -1,58 +1,18 @@
 Chunking
+========
 
-what is chunking ?
-It converts or splits the document into small parts(chunks).
+Chunking splits a long document into smaller passages that can be embedded and
+retrieved independently. Retrieving focused passages is usually more useful
+than sending an entire document to a later generation step.
 
-why it is required and can we take the entire context?
-No,if we take entire context(document),during retrieval we wont be 
-getting relevant chunks.
+Common approaches include fixed-size, sliding-window, sentence, paragraph,
+recursive, semantic, and document-structure chunking. Fixed-size chunks are
+easy to explain but may split a word or sentence. Sliding-window chunking
+retains a small overlap so context at boundaries is not lost. Sentence and
+paragraph chunking preserve natural structure when the source text is clean.
 
-Chunking helps to retrieve the correct chunks
-
-Chunking techniques
-
-1)Fixed size chunking
-2)Chunk overlap chunking or sliding window 
-3)Sentence based chunking
-4)Paragraph based chunking
-5)Recursive chunking
-6)Semantic chunking
-7)Document structured chunking
-8)Agent - LLM based chunking
-
-1) Fixed size chunking
-
-context = Stemming is a NLP Technique that reduces the words to its root form by removing prefixes or suffixes.
-
-chunk_size = 20
-
-chunk 1 => Stemming is a NLP Te
-chunk 2 => chnique that reduces
-chunk 3 => the words to its roo 
-chunk 4 => t form by removing p
-chunk 5 => refixes or suffixes.
-
-drawbacks in fixed size chunking
-1) Breaks the word
-2) No relation between chunks
-
-2)Sliding window(chunk overlap) chunking
-
-chunk_size = 100
-overlap = it should be 20 - 25% of the chunk_size
-
-if chunk_size = 100,overlap should 20 - 25
-
-context = 
-It converts or splits the document into small parts(chunks).
-why it is required and can we take the entire context?
-No,if we take entire context(document),during retrieval we wont be 
-getting relevant chunks.
-
-chunk_size = 50
-
-chunk 1 => It converts or splits the document into small part
-chunk 2 => small parts(chunks).
-why it is required and can we
-chunk 3 => and can we take the entire context?
-No,if we take 
+The reusable create_chunks() function uses RecursiveCharacterTextSplitter. Its
+initial 500-character size and 50-character overlap are starting points, not
+universal values. It prefers paragraph breaks, line breaks, sentence endings,
+commas, spaces, and finally individual characters. Source and page metadata
+remain attached to every non-empty chunk.

@@ -1,72 +1,111 @@
+"""Small, optional text-cleaning operations used by the learning notebooks."""
+
+from __future__ import annotations
+
+from pathlib import Path
 import re
 import string
-import emoji
-import contractions
-from pathlib import Path
-from textblob import TextBlob
-from langchain_community.document_loaders import TextLoader
 
 
 class TextCleaning:
 
     def __init__(self, data):
+        if not isinstance(data, str):
+            raise TypeError("TextCleaning expects text as a string.")
         self.data = data
 
     def lowercase(self):
         self.data = self.data.lower().strip()
+        return self.data
 
     def remove_extra_spaces(self):
-        self.data = re.sub(r'\s+', ' ', self.data).strip()
+        """Normalize horizontal whitespace without collapsing paragraphs."""
+        lines = [re.sub(r"[ \t\f\v]+", " ", line).strip() for line in self.data.splitlines()]
+        self.data = "\n".join(lines)
+        self.data = re.sub(r"\n[ \t]*\n(?:[ \t]*\n)+", "\n\n", self.data).strip()
+        return self.data
 
     def remove_special_characters(self):
         self.data = re.sub(
-            r'[^a-zA-Z0-9\s.]', '', self.data
+            r'[^\w\s.]', '', self.data, flags=re.UNICODE
         ).strip()
+        return self.data
 
     def remove_urls(self):
-        pattern = (r'https?://[^\s<>]+|www\.[^\s<>]+|'
-                   r'\b(?:[\w-]+\.)+(?:com|net|org|in|edu|gov|io|co)\b'
-                   r'(?:/[^\s<>]*)?')
+        pattern = r"https?://[^\s<>]+|www\.[^\s<>]+"
 
         self.data = re.sub(
             pattern, '', self.data, flags=re.IGNORECASE
         ).strip()
+        return self.data
 
     def remove_html_tags(self):
         self.data = re.sub(r'<[^>]+>', ' ', self.data).strip()
+        return self.data
 
     def remove_duplicate_sentences(self):
-        data_list = re.split(r'(?<=[.!?])\s+', self.data)
+        """Remove exact repeated sentences while keeping their first occurrence.
 
-        updated_list = []
-
-        for sentence in data_list:
-            sentence = sentence.strip()
-
-            if sentence and sentence not in updated_list:
-                updated_list.append(sentence)
-
-        self.data = ' '.join(updated_list)
+        Commas are deliberately not sentence boundaries. Paragraph boundaries
+        remain present after the operation.
+        """
+        seen = set()
+        paragraphs = re.split(r"\n\s*\n", self.data)
+        cleaned_paragraphs = []
+        for paragraph in paragraphs:
+            sentences = re.split(r"(?<=[.!?])(?=\s|$)", paragraph)
+            unique_sentences = []
+            for sentence in sentences:
+                sentence = sentence.strip()
+                key = re.sub(r"\s+", " ", sentence).casefold()
+                if sentence and key not in seen:
+                    seen.add(key)
+                    unique_sentences.append(sentence)
+            if unique_sentences:
+                cleaned_paragraphs.append(" ".join(unique_sentences))
+        self.data = "\n\n".join(cleaned_paragraphs)
+        return self.data
 
     def convert_emojis(self):
+        import emoji
+
         self.data = emoji.demojize(self.data)
+        return self.data
 
     def expand_contractions(self):
+        import contractions
+
         self.data = contractions.fix(self.data)
+        return self.data
 
     def correct_spelling(self):
+        from textblob import TextBlob
+
         self.data = str(TextBlob(self.data).correct())
+        return self.data
 
     def remove_punctuation(self):
         self.data = self.data.translate(
             str.maketrans('', '', string.punctuation)
         )
+        return self.data
+
+    def normalize_for_retrieval(self):
+        """Apply the intentionally minimal, information-preserving RAG cleanup.
+
+        Semantic search benefits from retaining case-sensitive technical terms,
+        URLs, punctuation, Unicode, mathematical notation, and file paths.
+        Only unnecessary horizontal whitespace is normalized here.
+        """
+        return self.remove_extra_spaces()
 
     def clean_text(self):
         return self.data
 
 
 if __name__ == '__main__':
+    from langchain_community.document_loaders import TextLoader
+
     note_path = Path(__file__).resolve().parent / 'note.txt'
     if not note_path.is_file():
         raise SystemExit(f'File not found: {note_path}')

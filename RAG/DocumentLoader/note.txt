@@ -1,12 +1,15 @@
-RAG (Retrieval Augmented Generation)
-✌️😊❤️😍✅🤔➡️⬇️💔❌💕⬆️
-What is RAG ?
+PDF loading notes
+=================
 
-RAG(Retrieval Augmented Generation) is a technique that retrieves the relevant information from
-the external source and used to generate information accurate,context based by using LLM.
+The retrieval pipeline uses LangChain's PyPDFLoader to load one Document per
+PDF page. Each text-bearing page retains its source metadata and receives a
+human-readable page number.
 
-Where it is used ?
+Use load_pdf(path) instead of reading a PDF as binary data. It validates the
+file path and extension, reports missing or invalid PDFs clearly, and does not
+print PDF bytes. Password-protected or corrupted PDFs require correction before
+they can be loaded.
 
-Chatbots
-Chatbots + AI Agents
-Chatbots + MCP(Model context protocol)
+Scanned PDFs may contain images without an extractable text layer. In that case
+load_pdf returns no documents and reports that OCR may be required. OCR is not
+implemented in this learning project.
