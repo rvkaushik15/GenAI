@@ -1,9 +1,0 @@
-__pycache__/
-*.pyc
-*.pyo
-.ipynb_checkpoints/
-.venv/
-venv/
-.env
-faiss_index/
-.pytest_cache/
