@@ -10,7 +10,8 @@ from langchain_community.document_loaders import TextLoader
 class TextCleaning:
 
     def __init__(self, data):
-            self.data = data
+        self.data = data
+
     def lowercase(self):
         self.data = self.data.lower().strip()
 
@@ -20,7 +21,8 @@ class TextCleaning:
     def remove_special_characters(self):
         self.data = re.sub(
             r'[^a-zA-Z0-9\s.]', '', self.data
-                ).strip()
+        ).strip()
+
     def remove_urls(self):
         pattern = (r'https?://[^\s<>]+|www\.[^\s<>]+|'
                    r'\b(?:[\w-]+\.)+(?:com|net|org|in|edu|gov|io|co)\b'
@@ -48,7 +50,7 @@ class TextCleaning:
 
     def convert_emojis(self):
         self.data = emoji.demojize(self.data)
-    
+
     def expand_contractions(self):
         self.data = contractions.fix(self.data)
 
@@ -58,7 +60,8 @@ class TextCleaning:
     def remove_punctuation(self):
         self.data = self.data.translate(
             str.maketrans('', '', string.punctuation)
-            )
+        )
+
     def clean_text(self):
         return self.data
 

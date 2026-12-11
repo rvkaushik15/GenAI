@@ -1,0 +1,40 @@
+# Embedding text 
+Embeddings are numerical representations of text, images, or other data
+in a high-dimensional vector space. They capture the semantic meaning
+and contextual relationships between different pieces of information.
+
+Word embeddings represent individual words as dense vectors. Words with
+similar meanings tend to have vectors that are closer together in the
+vector space. Word2Vec, GloVe, and FastText are popular word embedding
+techniques.
+
+Sentence embeddings represent entire sentences or paragraphs as vectors.
+Models such as Sentence Transformers can generate embeddings that capture
+the overall meaning of a sentence rather than individual words.
+
+Cosine similarity measures the semantic similarity between two vectors
+by calculating the cosine of the angle between them. A score closer to
+one generally indicates greater similarity.
+
+FAISS stands for Facebook AI Similarity Search. It is a library designed
+for efficient similarity search and clustering of high-dimensional
+vectors.
+
+Vector databases store, index, and retrieve embeddings. Popular vector
+databases include ChromaDB, Pinecone, Milvus, Qdrant, and Weaviate.
+
+Retrieval-Augmented Generation, also known as RAG, combines information
+retrieval with large language models. It retrieves relevant documents
+from a knowledge base and provides them as context to generate more
+accurate responses.
+
+Text chunking divides large documents into smaller segments before
+generating embeddings. Chunk size and chunk overlap influence the
+quality of information retrieval.
+
+Hugging Face provides pretrained embedding models such as
+all-MiniLM-L6-v2, which converts text into 384-dimensional vectors.
+
+Unlike traditional keyword search, semantic search understands the
+meaning behind a query and retrieves contextually relevant information,
+even when the exact keywords are absent.
