@@ -1,0 +1,25 @@
+
+To overcome the Drawback of stemming , we use Lemmatization
+
+Lemmatization :- NLP technique that reduces the word to its root form (or) base form as per dictionary
+
+It uses parts of sppech (pos)
+
+Ex :- 
+-----
+
+Reading = Read
+Studies = Study
+Removing = Remove
+
+word_tokenize() is used to split the sentence into words
+
+pos_tag is used to find the pos of particular word
+
+why spacy :- 
+-------------
+By default, it converts everything into tokens and by using parts of speech it converts the words into its root form 
+
+In nltk we need to give everything manually . Even then it may not give correct root forms of the word
+
+

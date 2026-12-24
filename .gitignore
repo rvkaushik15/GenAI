@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables and API keys
+.env
+.env.*
+!.env.example
+
+# IDE and system files
+.vscode/
+desktop.ini
+
+# Generated files
+*.log
+
+# Personal documents
+LCEL/Pulla Siddardha Resume1.pdf
+RAG/Pulla Siddardha Resume1.pdf

@@ -1,0 +1,28 @@
+
+NLP :- ( Natural Language Processing ) 
+------
+
+stemming :- 
+------------
+
+NLP technique that reduces the words to its root form by removing prefixes and suffixes. Used for small projects not for real time projects
+
+Drawback :- 
+------------
+It just cuts prefixes or suffix. It won't check the meaning.
+
+Ex :-  studies = studi . studi has no meaning
+----   removing = remov
+       reading = read
+
+(3) techniques for removing root words
+
+(i) porter stmmer :- It will remove only for single word . If we pass entire file . It will consider it as single word
+(ii) lancaster stemmer :- It removes more words than other stemmers
+(iii) snowballcaster stemmer : -  It is similar to porterstemmer , the difference is it can support multiple languages
+
+Note :- The above techniques can't be used in real time projects as they produce meaningless sentences . 
+
+We use Lemmatization to get root form
+
+

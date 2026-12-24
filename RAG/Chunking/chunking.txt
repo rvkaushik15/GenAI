@@ -1,0 +1,55 @@
+
+Chunking : - 
+-------------
+
+It converts (or) splits the document into small parts (chunks)
+
+Why it is required and can we take the entire context ? 
+---------------------------------------------------------
+
+No, If we take the entire contect(document),during retrieval we won't be getting relevant chunks.
+
+Chunking helps in retrieve the correct chunks
+
+Chunking techniques are :- 
+
+(1) Fixed size Chunking
+(2) Chunk Overlap (or) sliding window chunking
+(3) Sentence based Chunking
+(4) Paragraph based Chunking
+(5) Recursive Chunking
+(6) Semantic Chunking
+(7) Document Structured Chunking
+(8) Agent-LLM based Chunking
+
+Description of Chunking techniques :- 
+--------------------------------------
+
+(1) Fixed size Chunking :- 
+
+context = stemming is a NLP technique that reduces the words to its root form by removing prefixes or suffixes
+
+chunk size = 20  ==> Each chunk will have 20 characters
+
+chunk 1 = stemming is a NLP te
+chunk 2 = chnique that reduces
+chunk 3 =  the words to its ro
+chunk 4 = ot form  by removing 
+chunk 5 = prefixes or suffixes
+
+Drawbacks :- 
+----------------
+
+(i) Breaks the word
+(ii) No relation b/w chunks
+-------------------------------------------------------------------------------
+
+(2) chunk Overlap (or) sliding window chunking :- 
+-------------------------------------------------
+
+It converts or splits the document into small parts(chunks).
+why it is required and can we take entire context?
+No , If we take entire context , during retrieval we 
+
+
+

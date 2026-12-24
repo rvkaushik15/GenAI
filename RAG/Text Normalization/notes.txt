@@ -1,0 +1,45 @@
+
+RAG ( Retrieval Augmented Genration) :- 
+---------------------------------------
+
+<p>Technique thst retrieves the relevant information from the external source and used to generate accurate information,
+context based <br> by using LLM.<p> 
+
+RAG (Retrieval Augmented Generation) :-
+-----------------------------------------
+
+Where it is used :-
+--------------------
+
+chatbots 
+chatbots + AI Agents
+chatbots + MCP (Model context Protocol)
+
+why :- 
+---------
+
+SQL requires query to retrieve the data from database and it can't generate the data from context
+
+😍😍😍😘😘😘😘😍😍😍
+
+RAG retrieves the data based on the context . RAG uses LLM architecutre to generate response based on the context
+
+https://chatgpt.com/
+
+
+Order to follow  :- 
+------------------
+
+(1) Text Extration
+(2) Remove HTML Tags
+(3) Remove URL's
+(4) Lowercase
+(5) Expand contractions
+(6) Remove Emojis
+(7) Remove spelling
+(8) Remove Punctuation
+(9) Remove Extra White Space
+(10)Remove Duplicate content
+(11)Tokenization (converts text into samll tokens)
+(12)Lemmatization/Stemming
+
